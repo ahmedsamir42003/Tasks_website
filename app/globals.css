@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  * {
+    @apply border-base-700;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-base-900 text-slate-100 font-sans antialiased;
+    background-image: radial-gradient(circle at 15% 0%, rgba(108, 92, 231, 0.12), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(79, 141, 253, 0.08), transparent 40%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(108, 92, 231, 0.4);
+  }
+  :focus-visible {
+    outline: 2px solid #8b7cf6;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Mission-terminal card: bordered box with corner brackets, the signature motif */
+  .hud-panel {
+    @apply relative rounded-lg border border-base-600/80 bg-base-800/60 backdrop-blur-sm;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(139, 124, 246, 0.65);
+    pointer-events: none;
+  }
+  .hud-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    border-top-left-radius: 6px;
+  }
+  .hud-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    border-bottom-right-radius: 6px;
+  }
+  .text-glow {
+    text-shadow: 0 0 18px rgba(139, 124, 246, 0.55);
+  }
+  .divider-dashed {
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0 6px, transparent 6px 12px);
+    height: 1px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #3a4560;
+    border-radius: 3px;
+  }
+}
